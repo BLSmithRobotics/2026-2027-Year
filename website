@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="keywords" content="Ben L. Smith High School, Robotics Team, FTC, TSA, Engineering, Programming, Teamwork, Greensboro, NC">
+<meta name="description" content="Welcome to the Ben L. Smith High School Robotics Team! We are a passionate group of students dedicated to engineering, programming, and teamwork. Join us on our journey!">
+<meta name="og:image" content="https://www.image2url.com/r2/default/images/1781311008806-7d2be85c-382a-46b4-a101-b4304d3bbf15.png">
+<meta name="og:title" content="Ben L. Smith High School Robotics Team">
+<meta name="og:description" content="Welcome to the Ben L. Smith High School Robotics Team! We are a passionate group of students dedicated to engineering, programming, and teamwork. Join us on our journey!">
+<title> Ben L. Smith High School Robotics Team </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#1F3D24; /* background col */
+    --paper:#ffffff; /* strip */
+    --ink:#F5F4EE; /* text col */
+    --ink-soft:#ffffff; /* secondary text col */
+    --ink-dark:#000000;
+    --sage:#E0B23C; /* gold accent col */
+    --sage-deep:#F0C964;
+    --ochre:#D8B36A;
+    --line:#E3DED2;
+    --white:#FFFFFF;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+  img{display:block;max-width:100%;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(77, 77, 77, 0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 0;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:23px;font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .logo span{color:var(--sage-deep);}
+  nav.links{display:flex;gap:36px;font-size:15px;}
+  nav.links a{
+    position:relative;color:var(--ink-soft);
+    transition:color .2s;
+  }
+  nav.links a:hover{color:var(--ink);}
+  nav.links a::after{
+    content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--sage-deep);transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .hero{
+    padding:90px 0 60px;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;
+    gap:64px;align-items:center;
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--sage-deep);font-weight:500;margin-bottom:22px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{
+    content:'';display:block;width:34px;height:1px;background:var(--sage-deep);
+  }
+  .hero h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.04;
+    font-weight:500;
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:300;color:var(--sage-deep);
+  }
+  .hero p.lead{
+    font-size:18px;color:var(--ink-soft);max-width:440px;margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:16px;align-items:center;}
+  .btn{
+    font-size:15px;font-weight:500;padding:14px 30px;border-radius:999px;
+    border:1px solid var(--ink);transition:all .25s ease;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-solid{background:var(--ink);color:var(--cream);}
+  .btn-solid:hover{background:var(--sage-deep);border-color:var(--sage-deep);}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);}
+
+.hero-visual{
+  position:relative;
+  aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  background:var(--ink-dark);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-visual img{
+  width:80%;
+  height:80%;
+  object-fit:contain;
+}
+  .hero-tag{
+    position:absolute;bottom:22px;left:22px;
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px;
+    display:flex;align-items:center;gap:14px;
+    font-size:14px;max-width:230px;
+  }
+  .hero-tag .dot{
+    width:38px;height:38px;border-radius:50%;background:var(--ochre);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;color:var(--ink);
+  }
+  .hero-tag b{display:block;font-weight:500;}
+  .hero-tag span{color:var(--ink-dark);font-size:12.5px;}
+
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--paper);
+    overflow:hidden;white-space:nowrap;
+    padding:16px 0;
+  }
+
+.creditrow{display:inline-flex;animation:creditscroll 40s linear infinite;}
+.creditgroup{display:inline-flex;gap:46px;padding-right:46px;}
+.credit{display:inline-flex;flex-direction:column;align-items:center;min-width:120px;}
+.credit .role{
+  font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--ochre);margin-bottom:4px;
+}
+.credit .name{font-size:15px;color:var(--cream);font-family:'Fraunces',serif;}
+.credit .name em{font-style:italic;color:var(--ink-soft);}
+.sep{color:var(--ink-soft);font-size:18px;align-self:center;}
+@keyframes creditscroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(-33.333%);}
+}
+  section{padding:30px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:10px;gap:30px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px);}
+  .section-head p{color:var(--ink-soft);max-width:380px;font-size:15.5px;}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 40px -22px rgba(43,46,40,0.35);
+  }
+  .card-img{
+    aspect-ratio:1/1;overflow:hidden;background:var(--cream);
+    position:relative;
+  }
+  .card-img img{width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;}
+  .card:hover .card-img img{transform:scale(1.06);}
+  .card-badge{
+    position:absolute;top:14px;left:14px;
+    background:var(--paper);border:1px solid var(--line);
+    font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;color:var(--sage-deep);
+    font-weight:500;
+  }
+  .card-body{padding:20px 22px 24px;}
+  .card-cat{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-dark);margin-bottom:6px;}
+  .card-title{font-size:20px;margin-bottom:8px;color:var(--ink-dark);}
+  .card-desc{font-size:14px;color:var(--ink-dark);margin-bottom:18px;}
+
+  .story{
+    background:var(--ink);color:var(--cream);
+    border-radius:24px;
+    padding:80px 70px;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .story h2{color:var(--cream);font-size:clamp(30px,4vw,46px);margin-bottom:0px;}
+  .story p{color:#1F3D24;font-size:16px;max-width:460px;margin-bottom:30px;}
+  .story .btn{border-color:var(--cream);color:var(--cream);}
+  .story .btn:hover{background:var(--cream);color:var(--ink);}
+
+.shelf{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.photos{
+  display:flex;flex-direction:column;align-items:center;
+}
+.photos .frame{
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+  background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+}
+.photos img{
+  width:100%;height:100%;
+  object-fit:cover;
+}
+.photos.contain img{
+  object-fit:contain;
+}
+.shelf-num{
+  font-family:'Fraunces',serif;font-size:13px;color:var(--ochre);
+  margin-top:12px;letter-spacing:.08em;text-align:center;
+}
+.shelf-num{
+  font-family:'Fraunces',serif;font-size:13px;color:var(--ochre);
+  margin-top:12px;letter-spacing:.08em;text-align:center;
+}
+.news-list{ /* news container */
+  display:flex;
+  flex-direction:column;
+}
+.news-item{ /* within news container */
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:28px 30px;
+}
+.news-date{ /* news section */
+  display:inline-block;
+  font-size:11.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sage-deep);
+  background:var(--cream);
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.news-title{ /* dark big header */
+  font-size:21px;
+  margin-bottom:10px;
+  color:var(--ink-dark);
+}
+.news-desc{ /* news text customize */
+  font-size:14.5px;
+  color:var(--ink-dark);
+  max-width: 670px; /* max width is 670px, but just use auto if you want it to adjust for you but its gonna look off - Y'Jonathan*/
+}
+  footer{padding:60px 0 40px;}
+  .foot-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;
+    border-bottom:1px solid var(--line);padding-bottom:50px;margin-bottom:24px;
+  }
+  .foot-grid h4{font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:18px;color:var(--ink-soft);font-family:'Work Sans',sans-serif;font-weight:500;}
+  .foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;}
+  .foot-grid ul a:hover{color:var(--sage-deep);}
+  .foot-bottom{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-soft);}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{aspect-ratio:16/10;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .story{grid-template-columns:1fr;padding:50px 30px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    nav.links{display:none;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 22px;}
+    .grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .strip-inner{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Ben L. Smith High School - Robotics Team</div>
+    <nav class="links">
+      <a href="#story">Our Story</a>
+      <a href="#support">Support Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">FTC Team #31636 · FIRST & TSA Robotics</div>
+      <h1>Meet Team #31636, <em>Smith Eagles.</em></h1>
+      <p class="lead">We are Ben L. Smith High School's Robotics Team. Through teamwork, engineering, programming, we design and build competitive robots while preparing for future careers. </p>
+      <div class="hero-actions">
+        <a target="_blank" class="btn btn-solid" rel="noopener noreferrer" href = "https://smithhs.gcsnc.com/">Be apart of the team?</a>
+        <a href="#story" class="btn btn-ghost">Our story!</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://www.image2url.com/r2/default/images/1781311008806-7d2be85c-382a-46b4-a101-b4304d3bbf15.png" alt="image" />
+      <div class="hero-tag">
+        <div class="dot">YK</div>
+        <div>
+          <b style = "color:black;">Our Team</b>
+          <span style="color:black;">Thank you for visiting!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="creditrow">
+    <div class="creditgroup">
+      <div class="credit"><span class="role">Lead builders</span><span class="name">Landen Kehoe & Edgar Gutierrez Cortes</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Lead Programmer</span><span class="name">Y'Jonathan Kbuor</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">CAD Designers</span><span class="name">Mubarak & Landen Kehoe</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Inventory Manager</span><span class="name">Sarah Shaffer</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Social Media Manager</span><span class="name">Zair Johnson & Josiah Jackson</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Instructors/Advisors</span><span class="name">Vernita Hill & Mr. Amadou & Sian Mahatha</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Sponsors</span><span class="name">Guilford County Schools & John Deere</span></div>
+
+      <div class="credit"><span class="role">Lead builders</span><span class="name">Landen Kehoe & Edgar Gutierrez Cortes</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Lead Programmer</span><span class="name">Y'Jonathan Kbuor</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Inventory Manager</span><span class="name">Sarah Shaffer</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Social Media Manager</span><span class="name">Zair Johnson</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Instructors/Advisors</span><span class="name">Vernita Hill & Mr. Amadou & Sian Mahatha</span></div>
+      <span class="sep">·</span>
+      <div class="credit"><span class="role">Sponsors</span><span class="name">Guilford County Schools & John Deere</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>News</h2>
+      <p>What's happening with <em>Team #31636</em> right now.</p>
+    </div>
+
+    <div class="news-list">
+      <div class="news-item">
+        <span class="news-date">Upcoming</span>
+        <h3 class="news-title">We're holding an interest meeting!</h3>
+        <p class="news-desc">
+          Curious what it's actually like to be on a robotics team? Come to Room #,
+          meet the people who build these robots, and find out how to get involved — September (Date), (Time).
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="story">
+  
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <h2>Our Story</h2>
+        <p>
+         <p style="margin-bottom:16px; font-style:italic; color:var(--sage-deep);">
+         Every project starts with an idea.
+        </p>          
+          What started as a fairly new STEM, Engineering, and CTE program has quickly grown into a community of innovators, problem-solvers, and future leaders.
+
+          Beginning as a rookie FTC Robotics team and expanding through our involvement in the Technical Student Association (TSA), our students have embraced challenges in engeering, design, programming, and teamwork. Every project, competition, and long hours of work has helped us build more than robots — we've built skills, confidence, and a culture of excellence.
+        <p style="margin-top:16px; font-style:italic; color:black;">
+         Here we come 2026-2027 season!
+        </p>          
+        </p>
+         <a target="_blank" class="btn btn-solid" rel="noopener noreferrer" href = "https://smithhs.gcsnc.com/">Support Our Smith Robotics Team — Every Donation Makes a Difference!</a>
+      </div>
+
+
+<div class="shelf">
+  <div class="photos">
+    <div class="frame">
+      <img src="https://www.image2url.com/r2/default/images/1781306230315-3b0f4155-2f0d-40b1-a919-273cf439101f.jpg" alt="TSA team photo">
+    </div>
+    <div class="shelf-num">TSA — Technical Student Association</div>
+  </div>
+  <div class="photos contain">
+    <div class="frame">
+      <img src="https://www.image2url.com/r2/default/images/1781306747779-51e24a9a-f30a-4883-8dd2-c283059f77ae.jpg" alt="Students working on FTC robot">
+    </div>
+    <div class="shelf-num">FTC — FIRST Tech Challenge</div>
+  </div>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ourprojs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Our Projects!</h2>
+      <p>All held together by teamwork and driven by a shared goal and passion.</p>
+      
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img">
+          <img src="https://www.image2url.com/r2/default/images/1781568131944-f6a96cc2-aad2-4502-9a97-33b30596b421.jpg" alt="image" />
+          <span class="card-badge">Our upcoming 2026-2027 FTC Robot!</span>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">FTC #31636 - Unrevealed</div>
+          <h3 class="card-title">2026-2027 Unrevealed Robot</h3>
+          <p class="card-desc">This is our upcoming FTC robot for the 2026-2027 Biobuzz season. It remains a secret until further notice! </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://www.image2url.com/r2/default/images/1781307243000-5c7e5348-e574-412b-a806-3a39a5142820.png" alt="image" />
+          <span class="card-badge">Meet 2025-2026 Spades!</span>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Rookie Team #31636 - Spades</div>
+          <h3 class="card-title">2025-2026 Spades</h3>
+          <p class="card-desc">SPADES is our FTC 2025–2026 robotics competition robot, designed for efficient, accurate, and reliable gameplay. It features a tank drive system for smooth control and maneuverability, along with integrated intake, transport, and shooter mechanisms to collect, move, and launch game pieces effectively. Equipped with sensors and a camera for autonomous decision-making, SPADES can navigate, detect targets, and score both autonomously and under driver control, ensuring strong performance throughout the match.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img src="" alt="image" />
+          <span class="card-badge">Meet our 2025-2026 TSA Robot!</span>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">TSA Robot - Beetle</div>
+          <h3 class="card-title">2025-2026 Beetle</h3>
+          <p class="card-desc">This is our TSA robot, Beetle for the 2025-2026 season. It features a partial swerve drive system for smooth control and quick maneuverability, integrated with an claw mechanism to collect, move, and drop game pieces at their designated locations smoothly. Compared to SPADES, the TSA robot offers a more simple approach.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img src="https://www.image2url.com/r2/default/images/1781385389123-f91b43bc-8ae0-4dfa-97d8-90806bcf6bfd.png" alt="image" />
+          <span class="card-badge">Meet Geodebot's 2025-2026 FRC Robot!</span>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">FRC Robot - Geodebot</div>
+          <h3 class="card-title">2025-2026 Geodebot</h3>
+          <p class="card-desc">This is Geodebot, some of our students participated in developing this robot for the 2025-2026 FRC season alongside Nehemiah Community Empowerment Center.
+           <p style = "padding-bottom: 10px; color: black;"> Support Geodebots here! - <a href="https://gofund.me/98c263184" target="_blank" rel="noopener noreferrer" style="color:var(--sage-deep);">GoFundMe Compaign</a></p>
+          </p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">Contact<span> Us!</span></div>
+        <p style="color:var(--ink-soft);font-size:14.5px;max-width:280px;">2407 S. Holden Road<br>Greensboro, NC 27407<br>United States </p>
+      </div>
+      <div>
+        <h4>Socials</h4>
+        <ul>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://smithhs.gcsnc.com/">Main School Page</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/31636_smitheagles?igsh=djU5aGgzaHBmYjQ4">Instagram</a></li>
+          
+        </ul>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact us - @email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Hosted on Google Sites, all rights reserved.</span>
+      <span></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
