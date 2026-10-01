@@ -27,7 +27,7 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
 
     private static final double szmeter = 0.05;
 
-    // Default intrinsics
+    //calibrate
     private static final double fx = 600.0;
     private static final double fy = 600.0;
     private static final double cx = 320.0;
