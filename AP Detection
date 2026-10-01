@@ -7,6 +7,7 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.VisionProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
@@ -93,6 +94,8 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
         }
 
         visionPortal.close();
+    }
+    public class pollenDetection implements VisionProcessor  () {
     }
 
     public static void draw3DBox(Mat frame, Mat rvec, Mat tvec, Mat cameraMatrix, MatOfDouble distCoeffs, double size) {
