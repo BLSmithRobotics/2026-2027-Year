@@ -28,7 +28,7 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
 
     private static final double szmeter = 0.05;
 
-    //calibrate
+    //calibrations
     private static final double fx = 600;
     private static final double fy = 600;
     private static final double cx = 320;
@@ -40,7 +40,7 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
         aprilTagProcessor = new AprilTagProcessor.Builder()
-                .setTagFamily(AprilTagProcessor.TagFamily.TAG_36h11)
+                .setTagFamily(AprilTagProcessor.TagFamily.TAG_36h11) //find standard tag that is used
                 .setOutputUnitsLength(DistanceUnit.METER)
                 .setOutputUnitsAngle(AngleUnit.DEGREES)
                 .setFx(fx)
@@ -71,9 +71,9 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
                     double y = detection.rawPose.y;
                     double z = detection.rawPose.z;
 
-                    double distance = Math.sqrt(x * x + y * y + z * z);
+                    double distance = Math.sqrt(x * x + y * y + z * z); //distance = sqrt(x^2+y^2+z^2)
                     if (distance < minDistance) {
-                        minDistance = distance;
+                        minDistance = distance; //find smallest distance
                         nearestTag = detection;
                     }
                 }
@@ -90,7 +90,7 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
             }
 
             telemetry.update();
-            sleep(20);
+            sleep(20); //prevent overpowering
         }
 
         visionPortal.close();
