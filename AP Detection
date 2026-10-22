@@ -29,10 +29,10 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
     private static final double szmeter = 0.05;
 
     //calibrate
-    private static final double fx = 600.0;
-    private static final double fy = 600.0;
-    private static final double cx = 320.0;
-    private static final double cy = 240.0;
+    private static final double fx = 600;
+    private static final double fy = 600;
+    private static final double cx = 320;
+    private static final double cy = 240;
 
     private VisionPortal visionPortal;
     private AprilTagProcessor aprilTagProcessor;
@@ -99,17 +99,17 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
     }
 
     public static void draw3DBox(Mat frame, Mat rvec, Mat tvec, Mat cameraMatrix, MatOfDouble distCoeffs, double size) {
-        double halfSize = size / 2.0;
+        double halfS = size / 2.0;
 
         MatOfPoint3f axis3D = new MatOfPoint3f(
-                new Point3(-halfSize,  halfSize, 0),
-                new Point3( halfSize,  halfSize, 0),
-                new Point3( halfSize, -halfSize, 0),
-                new Point3(-halfSize, -halfSize, 0),
-                new Point3(-halfSize,  halfSize, size),
-                new Point3( halfSize,  halfSize, size),
-                new Point3( halfSize, -halfSize, size),
-                new Point3(-halfSize, -halfSize, size)
+                new Point3(-halfS,  halfS, 0),
+                new Point3( halfS,  halfS, 0),
+                new Point3( halfS, -halfS, 0),
+                new Point3(-halfS, -halfS, 0),
+                new Point3(-halfS,  halfS, size),
+                new Point3( halfS,  halfS, size),
+                new Point3( halfS, -halfS, size),
+                new Point3(-halfS, -halfS, size)
         );
 
         MatOfPoint2f imgPtsMat = new MatOfPoint2f();
@@ -117,7 +117,7 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
         Point[] pts = imgPtsMat.toArray();
 
         if (pts.length < 8) return;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) { //loops for lines
             Imgproc.line(frame, pts[i], pts[(i + 1) % 4], new Scalar(0, 255, 0), 2);
         }
 
