@@ -100,7 +100,7 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
 
         visionPortal.close();
     }
-    public class pollenDetection implements VisionProcessor  () {
+ /*   public class pollenDetection implements VisionProcessor  () {
     }
 
     public static void draw3DBox(Mat frame, Mat rvec, Mat tvec, Mat cameraMatrix, MatOfDouble distCoeffs, double size) {
@@ -133,5 +133,5 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
         for (int i = 0; i < 4; i++) {
             Imgproc.line(frame, pts[i + 4], pts[4 + ((i + 1) % 4)], new Scalar(0, 0, 255), 2);
         }
-    }
+    }*/
 }
