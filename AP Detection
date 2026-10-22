@@ -47,6 +47,11 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
                 .setFy(fy)
                 .setCx(cx)
                 .setCy(cy)
+
+                .setDrawTagOutline(true)
+                .setDrawTagID(true)
+                .setDrawAxes(true)
+
                 .build();
 
         visionPortal = new VisionPortal.Builder()
