@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.util.Size;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -7,28 +9,22 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.vision.VisionPortal;
-import org.firstinspires.ftc.vision.VisionProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+import org.firstinspires.ftc.vision.apriltag.AprilTagLibrary;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
-
-import org.opencv.calib3d.Calib3d;
-import org.opencv.core.Mat;
-import org.opencv.core.MatOfDouble;
-import org.opencv.core.MatOfPoint2f;
-import org.opencv.core.MatOfPoint3f;
-import org.opencv.core.Point;
-import org.opencv.core.Point3;
-import org.opencv.core.Scalar;
-import org.opencv.imgproc.Imgproc;
 
 import java.util.List;
 
 @TeleOp(name = "april tag test", group = "vision")
 public class AprilTag3DTrackerOpMode extends LinearOpMode {
 
-    private static final double szmeter = 0.05;
+    private static final String CAMERA_NAME = "Webcam 1";
 
-    //calibrations
+    private static final double TAG_SIZE_M = 0.05;
+
+    private static final int WIDTH = 640;
+    private static final int HEIGHT = 480;
+
     private static final double fx = 600;
     private static final double fy = 600;
     private static final double cx = 320;
@@ -39,23 +35,26 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        aprilTagProcessor = new AprilTagProcessor.Builder()
-                .setTagFamily(AprilTagProcessor.TagFamily.TAG_36h11) //find standard tag that is used
-                .setOutputUnitsLength(DistanceUnit.METER)
-                .setOutputUnitsAngle(AngleUnit.DEGREES)
-                .setFx(fx)
-                .setFy(fy)
-                .setCx(cx)
-                .setCy(cy)
+        AprilTagLibrary.Builder libBuilder = new AprilTagLibrary.Builder();
+        for (int id = 0; id < 30; id++) {
+            libBuilder.addTag(id, "Tag " + id, TAG_SIZE_M, DistanceUnit.METER);
+        }
 
+        aprilTagProcessor = new AprilTagProcessor.Builder()
+                .setTagFamily(AprilTagProcessor.TagFamily.TAG_36h11)
+                .setTagLibrary(libBuilder.build())
+                .setOutputUnits(DistanceUnit.METER, AngleUnit.DEGREES)
+                .setLensIntrinsics(fx, fy, cx, cy)
                 .setDrawTagOutline(true)
                 .setDrawTagID(true)
                 .setDrawAxes(true)
-
+                .setDrawCubeProjection(true)
                 .build();
 
         visionPortal = new VisionPortal.Builder()
-                .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"))
+                .setCamera(hardwareMap.get(WebcamName.class, CAMERA_NAME))
+                .setCameraResolution(new Size(WIDTH, HEIGHT))
+                .setStreamFormat(VisionPortal.StreamFormat.MJPEG) // less USB bandwidth
                 .addProcessor(aprilTagProcessor)
                 .build();
 
@@ -65,73 +64,41 @@ public class AprilTag3DTrackerOpMode extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-            List<AprilTagDetection> currentDetections = aprilTagProcessor.getDetections();
+            List<AprilTagDetection> detections = aprilTagProcessor.getDetections();
 
-            AprilTagDetection nearestTag = null;
+            AprilTagDetection nearest = null;
             double minDistance = Double.MAX_VALUE;
 
-            for (AprilTagDetection detection : currentDetections) {
-                if (detection.rawPose != null) {
-                    double x = detection.rawPose.x;
-                    double y = detection.rawPose.y;
-                    double z = detection.rawPose.z;
-
-                    double distance = Math.sqrt(x * x + y * y + z * z); //distance = sqrt(x^2+y^2+z^2)
-                    if (distance < minDistance) {
-                        minDistance = distance; //find smallest distance
-                        nearestTag = detection;
+            for (AprilTagDetection d : detections) {
+                if (d.rawPose != null) {
+                    double dist = Math.sqrt(d.rawPose.x * d.rawPose.x
+                            + d.rawPose.y * d.rawPose.y
+                            + d.rawPose.z * d.rawPose.z);
+                    if (dist < minDistance) {
+                        minDistance = dist;
+                        nearest = d;
                     }
                 }
             }
 
-            telemetry.addData("Tags Detected", currentDetections.size());
-            if (nearestTag != null && nearestTag.rawPose != null) {
-                telemetry.addData("Nearest Tag ID", nearestTag.id);
-                telemetry.addData("Nearest Dist", "%.2fm", minDistance);
-                telemetry.addData("Nearest Pos (X,Y,Z)", "(%.2f, %.2f, %.2f)m",
-                        nearestTag.rawPose.x, nearestTag.rawPose.y, nearestTag.rawPose.z);
+            telemetry.addData("Tags Detected", detections.size());
+            if (nearest != null) {
+                telemetry.addData("Nearest Tag ID", nearest.id);
+                telemetry.addData("Nearest Dist", "%.2f m", minDistance);
+                telemetry.addData("Pos (X,Y,Z)", "(%.2f, %.2f, %.2f) m",
+                        nearest.rawPose.x, nearest.rawPose.y, nearest.rawPose.z);
+                if (nearest.ftcPose != null) {
+                    telemetry.addData("Range/Bearing/Yaw", "%.2f m / %.1f° / %.1f°",
+                            nearest.ftcPose.range, nearest.ftcPose.bearing, nearest.ftcPose.yaw);
+                }
             } else {
                 telemetry.addData("Nearest Tag ID", "None");
             }
 
             telemetry.update();
-            sleep(20); //prevent overpowering
+            sleep(20);
         }
 
         visionPortal.close();
     }
- /*   public class pollenDetection implements VisionProcessor  () {
-    }
-
-    public static void draw3DBox(Mat frame, Mat rvec, Mat tvec, Mat cameraMatrix, MatOfDouble distCoeffs, double size) {
-        double halfS = size / 2.0;
-
-        MatOfPoint3f axis3D = new MatOfPoint3f(
-                new Point3(-halfS,  halfS, 0),
-                new Point3( halfS,  halfS, 0),
-                new Point3( halfS, -halfS, 0),
-                new Point3(-halfS, -halfS, 0),
-                new Point3(-halfS,  halfS, size),
-                new Point3( halfS,  halfS, size),
-                new Point3( halfS, -halfS, size),
-                new Point3(-halfS, -halfS, size)
-        );
-
-        MatOfPoint2f imgPtsMat = new MatOfPoint2f();
-        Calib3d.projectPoints(axis3D, rvec, tvec, cameraMatrix, distCoeffs, imgPtsMat);
-        Point[] pts = imgPtsMat.toArray();
-
-        if (pts.length < 8) return;
-        for (int i = 0; i < 4; i++) { //loops for lines
-            Imgproc.line(frame, pts[i], pts[(i + 1) % 4], new Scalar(0, 255, 0), 2);
-        }
-
-        for (int i = 0; i < 4; i++) {
-            Imgproc.line(frame, pts[i], pts[i + 4], new Scalar(255, 0, 0), 2);
-        }
-
-        for (int i = 0; i < 4; i++) {
-            Imgproc.line(frame, pts[i + 4], pts[4 + ((i + 1) % 4)], new Scalar(0, 0, 255), 2);
-        }
-    }*/
 }
