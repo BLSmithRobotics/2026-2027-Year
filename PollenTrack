@@ -1,1 +1,151 @@
+package org.firstinspires.ftc.teamcode;
 
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+
+import org.firstinspires.ftc.robotcore.internal.camera.calibration.CameraCalibration;
+import org.firstinspires.ftc.vision.VisionProcessor;
+import org.opencv.core.Core;
+import org.opencv.core.Mat;
+import org.opencv.core.Rect;
+import org.opencv.core.Size;
+import org.opencv.imgproc.Imgproc;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/** Shape-only (monochrome-friendly) pollen detector using Hough circles. */
+public class PollenDetector implements VisionProcessor {
+
+    public static class Pollen {
+        public double centerX, centerY;   // pixels
+        public double radiusPx;
+        public double distanceM;          // estimated
+        public double bearingDeg;         // + = right of camera center
+        public double brightness;         // mean gray level inside the ball (0-255)
+    }
+
+    // ---------- Tunables ----------
+    // Real ball diameter in meters (3 in = 0.0762 m). MEASURE YOURS.
+    public volatile double ballDiameterM = 0.0762;
+
+    // Range you care about. These set the circle radius search window.
+    public volatile double minRangeM = 0.20;
+    public volatile double maxRangeM = 2.00;
+
+    // Hough parameters
+    public volatile double param1 = 100; // Canny high threshold (edge strength)
+    public volatile double param2 = 30;  // accumulator threshold: LOWER = more circles (more false positives)
+
+    // Optional brightness gate (mono replacement for color). 0-255 disables nothing by default.
+    public volatile double minBrightness = 0;
+    public volatile double maxBrightness = 255;
+
+    private final double fx, cx;
+
+    private final Mat rgb = new Mat();
+    private final Mat gray = new Mat();
+    private final Mat circles = new Mat();
+
+    private volatile List<Pollen> latest = new ArrayList<>();
+
+    private final Paint circlePaint = new Paint();
+    private final Paint textPaint = new Paint();
+
+    public PollenDetector(double fx, double cx) {
+        this.fx = fx;
+        this.cx = cx;
+
+        circlePaint.setStyle(Paint.Style.STROKE);
+        circlePaint.setStrokeWidth(5);
+        circlePaint.setAntiAlias(true);
+
+        textPaint.setColor(Color.WHITE);
+        textPaint.setTextSize(36);
+        textPaint.setAntiAlias(true);
+    }
+
+    @Override
+    public void init(int width, int height, CameraCalibration calibration) { }
+
+    @Override
+    public Object processFrame(Mat frame, long captureTimeNanos) {
+        // Mono cameras still arrive as RGBA with equal channels; collapse to one channel.
+        Imgproc.cvtColor(frame, rgb, Imgproc.COLOR_RGBA2RGB);
+        Imgproc.cvtColor(rgb, gray, Imgproc.COLOR_RGB2GRAY);
+        Imgproc.GaussianBlur(gray, gray, new Size(9, 9), 2);
+
+        // radius (px) = fx * realDiameter / (2 * distance)
+        int minR = (int) Math.max(5, fx * ballDiameterM / (2.0 * maxRangeM));
+        int maxR = (int) Math.max(minR + 1, fx * ballDiameterM / (2.0 * minRangeM));
+
+        Imgproc.HoughCircles(gray, circles, Imgproc.HOUGH_GRADIENT,
+                1.2,            // dp
+                minR * 1.5,     // min distance between circle centers
+                param1, param2, minR, maxR);
+
+        List<Pollen> found = new ArrayList<>();
+
+        for (int i = 0; i < circles.cols(); i++) {
+            double[] c = circles.get(0, i);
+            if (c == null) continue;
+            double x = c[0], y = c[1], r = c[2];
+
+            // Mean brightness from a small square at the center of the circle
+            int half = Math.max(2, (int) (r * 0.5));
+            int x0 = (int) Math.max(0, x - half);
+            int y0 = (int) Math.max(0, y - half);
+            int w = (int) Math.min(gray.cols() - x0, half * 2);
+            int h = (int) Math.min(gray.rows() - y0, half * 2);
+            if (w <= 0 || h <= 0) continue;
+            double brightness = Core.mean(gray.submat(new Rect(x0, y0, w, h))).val[0];
+            if (brightness < minBrightness || brightness > maxBrightness) continue;
+
+            Pollen p = new Pollen();
+            p.centerX = x;
+            p.centerY = y;
+            p.radiusPx = r;
+            p.brightness = brightness;
+            p.distanceM = (fx * ballDiameterM) / (2.0 * r);
+            p.bearingDeg = Math.toDegrees(Math.atan2(x - cx, fx));
+            found.add(p);
+        }
+
+        Collections.sort(found, new Comparator<Pollen>() {
+            @Override
+            public int compare(Pollen a, Pollen b) {
+                return Double.compare(a.distanceM, b.distanceM);
+            }
+        });
+
+        latest = found;
+        return found;
+    }
+
+    @Override
+    public void onDrawFrame(Canvas canvas, int onscreenWidth, int onscreenHeight,
+                            float scaleBmpPxToCanvasPx, float scaleCanvasDensity,
+                            Object userContext) {
+        @SuppressWarnings("unchecked")
+        List<Pollen> list = (List<Pollen>) userContext;
+        if (list == null) return;
+
+        for (int i = 0; i < list.size(); i++) {
+            Pollen p = list.get(i);
+            float x = (float) (p.centerX * scaleBmpPxToCanvasPx);
+            float y = (float) (p.centerY * scaleBmpPxToCanvasPx);
+            float r = (float) (p.radiusPx * scaleBmpPxToCanvasPx);
+
+            circlePaint.setColor(i == 0 ? Color.GREEN : Color.YELLOW); // nearest = green
+            canvas.drawCircle(x, y, r, circlePaint);
+            canvas.drawText(String.format("%.2fm", p.distanceM), x - r, y - r - 8, textPaint);
+        }
+    }
+
+    public List<Pollen> getDetections() {
+        return new ArrayList<>(latest);
+    }
+}
