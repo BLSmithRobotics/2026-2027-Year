@@ -1,85 +1,63 @@
-
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import com.qualcomm.hardware.bosch.BNO055IMU;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name="Meacnum Control Drive V2", group="TeleOp")
-public class MecanumControlV2 extends LinearOpMode {
-    private DcMotor frontLeft = null;
-    private DcMotor frontRight = null;
-    private DcMotor backLeft = null;
-    private DcMotor backRight = null;
-    private final double driveAdjuster = 1;
+@TeleOp(name = "Mecanum TeleOp", group = "Drive")
+public class MecanumTeleOp extends OpMode {
 
-    BNO055IMU imu;
-    Orientation angles;
+    private DcMotor frontLeft, frontRight, backLeft, backRight;
 
     @Override
-    public void runOpMode()  throws InterruptedException {
+    public void init() {
+        frontLeft  = hardwareMap.get(DcMotor.class, "efrontL");
+        frontRight = hardwareMap.get(DcMotor.class, "efrontR");
+        backLeft   = hardwareMap.get(DcMotor.class, "erearL");
+        backRight  = hardwareMap.get(DcMotor.class, "erearR");
 
-        frontLeft = hardwareMap.dcMotor.get("efrontL");
-        backLeft = hardwareMap.dcMotor.get("erearL");
-        frontRight = hardwareMap.dcMotor.get("efrontR");
-        backRight = hardwareMap.dcMotor.get("erearR");
+        // motors on opposite sides face opposite directions, so reverse one side.
+        // if your robot drives backward, swap if you can landen or just dm
+        frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
-        parameters.loggingEnabled = true;
-        parameters.loggingTag     = "IMU";
-        imu = hardwareMap.get(BNO055IMU.class, "imu");
-        imu.initialize(parameters);
+        // brake quickly when the sticks are released
+        frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        telemetry.addData("Status", "Initialized");
         telemetry.update();
-        frontRight.setDirection(DcMotor.Direction.REVERSE);
-        backRight.setDirection(DcMotor.Direction.REVERSE);
-        waitForStart();
+    }
 
-        while (opModeIsActive()) {
+    @Override
+    public void loop() {
+        // Left stick: forward/back + strafe. right stick X: rotate.
+        double drive  = -gamepad1.left_stick_y;  // up on stick is negative, so flip it
+        double strafe =  gamepad1.left_stick_x * 1.1; // 1.1 counteracts imperfect strafing
+        double turn   =  gamepad1.right_stick_x;
 
-            angles = imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-            final double globalAngle = angles.firstAngle;
+        double denominator = Math.max(Math.abs(drive) + Math.abs(strafe) + Math.abs(turn), 1.0);
 
-            //Finds the hypotenous of the triangle created by the two joystick values. Used to find the absoulte direction to go in.
-            final double r = Math.hypot(gamepad1.left_stick_x, gamepad1.left_stick_y);
-            //Finds the robot's angle from the raw values of the joystick
-            final double robotAngle = Math.atan2(-gamepad1.left_stick_y, gamepad1.left_stick_x) - Math.PI /4;
-            final double rightX = gamepad1.right_stick_x;
+        double frontLeftPower  = (drive + strafe + turn) / denominator;
+        double backLeftPower   = (drive - strafe + turn) / denominator;
+        double frontRightPower = (drive - strafe - turn) / denominator;
+        double backRightPower  = (drive + strafe - turn) / denominator;
 
-            double v1 = r * Math.sin(robotAngle - globalAngle/57) - rightX;
-            double v2 = r * Math.cos(robotAngle - globalAngle/57) + rightX;
-            double v3 = r * Math.cos(robotAngle - globalAngle/57) - rightX;
-            double v4 = r * Math.sin(robotAngle - globalAngle/57) + rightX;
+        double speed = gamepad1.right_bumper ? 0.3 : 1.0;
 
-            if (Math.abs(v1) > 1 || Math.abs(v2) > 1 || Math.abs(v3) > 1 || Math.abs(v4) > 1 ) {
-                // Find the largest power
-                double max = 0;
-                max = Math.max(Math.abs(v1), Math.abs(v2));
-                max = Math.max(Math.abs(v3), max);
-                max = Math.max(Math.abs(v4), max);
+        frontLeft.setPower(frontLeftPower * speed);
+        backLeft.setPower(backLeftPower * speed);
+        frontRight.setPower(frontRightPower * speed);
+        backRight.setPower(backRightPower * speed);
 
-                // Divide everything by max (it's positive so we don't need to worry
-                // about signs)
-                v1 /= max;
-                v2 /= max;
-                v3 /= max;
-                v4 /= max;
-            }
-
-            frontRight.setPower(v1);
-            frontLeft.setPower(v2);
-            backRight.setPower(v3);
-            backLeft.setPower(v4);
-
-            telemetry.addData("Heading ", globalAngle);
-            telemetry.addData("Stick ", robotAngle);
-            telemetry.update();
-        }
+        telemetry.addData("Drive / Strafe / Turn", drive, strafe, turn);
+        telemetry.addData("FL / FR", frontLeftPower, frontRightPower);
+        telemetry.addData("BL / BR", backLeftPower, backRightPower);
+        telemetry.update();
     }
 }
