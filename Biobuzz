@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "Mecanum TeleOp", group = "Drive")
-public class MecanumTeleOp extends OpMode {
+@TeleOp(name = "BioMotors (Use for Mecanum Test)", group = "Drive")
+public class BioMotors extends OpMode {
 
     private DcMotor frontLeft, frontRight, backLeft, backRight;
 
@@ -36,7 +36,7 @@ public class MecanumTeleOp extends OpMode {
 
     @Override
     public void loop() {
-        // Left stick: forward/back + strafe. right stick X: rotate.
+        // left stick: forward/back + strafe. right stick X: rotate.
         double drive  = -gamepad1.left_stick_y;  // up on stick is negative, so flip it
         double strafe =  gamepad1.left_stick_x * 1.1; // 1.1 counteracts imperfect strafing
         double turn   =  gamepad1.right_stick_x;
